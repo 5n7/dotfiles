@@ -1,6 +1,6 @@
-# The app's main layout without the sidebar's brand and footer, and with no
-# window drag areas since OmniWM places the window. The window buttons are moved
-# off screen.
+# The app's main layout without the sidebar's brand and footer or the status bar
+# under the panes, and with no window drag areas since OmniWM places the window.
+# The window buttons are moved off screen.
 {
   id = "root";
   type = "row";
@@ -133,12 +133,6 @@
               ];
             }
           ];
-        }
-        {
-          id = "status";
-          type = "block";
-          size.px = 28;
-          content.mod = "workspace-status";
         }
       ];
     }
