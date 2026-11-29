@@ -69,11 +69,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795916400,
-        "narHash": "sha256-MzrDBoIiNJTna4/braQuKtihzW9Hn4ZA1vUSN9mfnf0=",
+        "lastModified": 1795929007,
+        "narHash": "sha256-afsPY4A6yR4U6WdiILKdT/M4LZiDjTXiP6s97RkmvKg=",
         "owner": "5n7",
         "repo": "herdr-extensions",
-        "rev": "fb8e733b0766943a9123ec5feeb572548b2ca72f",
+        "rev": "0caea7f6d16dfcaf406206d8134040cc64d47181",
         "type": "github"
       },
       "original": {
