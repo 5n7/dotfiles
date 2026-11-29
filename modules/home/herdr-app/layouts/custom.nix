@@ -1,6 +1,6 @@
 # The app's main layout without the sidebar's brand and footer or the status bar
 # under the panes, and with no window drag areas since OmniWM places the window.
-# The window buttons are moved off screen.
+# The window buttons are moved off screen. The agents list is agent-queue's.
 {
   id = "root";
   type = "row";
@@ -48,7 +48,7 @@
               type = "block";
               size.weight = 1;
               min = 90;
-              content.mod = "agents";
+              content.mod = "agent-queue";
             }
           ];
         }

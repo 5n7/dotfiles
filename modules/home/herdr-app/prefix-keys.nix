@@ -115,7 +115,12 @@
       {
         keys = [ "o" ];
         label = "Needs you";
-        action = "attention";
+        run = "agent-queue.attend";
+      }
+      {
+        keys = [ "m" ];
+        label = "Mark unread";
+        run = "agent-queue.mark";
       }
     ];
   }

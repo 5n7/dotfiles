@@ -16,6 +16,7 @@ let
   prefix = extensions.mod-prefix.override { groups = import ./prefix-keys.nix { inherit lib; }; };
 
   mods = {
+    agent-queue = extensions.mod-agent-queue;
     gcloud = extensions.mod-gcloud;
     pick = extensions.mod-pick;
     inherit prefix;
