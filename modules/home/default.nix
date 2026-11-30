@@ -15,7 +15,7 @@ in
   imports = [
     ./agents.nix
     ./ccstatusline.nix
-    ./claude-code.nix
+    ./claude-code
     ./delta.nix
     ./editor.nix
     ./git.nix
