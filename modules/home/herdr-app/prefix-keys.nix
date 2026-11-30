@@ -78,6 +78,11 @@
         run = "space.new";
       }
       {
+        keys = [ "a" ];
+        label = "New Claude space";
+        action = "claude-space";
+      }
+      {
         keys = [ "shift-g" ];
         label = "New worktree";
         action = "worktree";

@@ -10,9 +10,9 @@
 
 - Follow Conventional Commits for commit messages.
 - Run `git push` only with my explicit approval.
-- Reuse the current worktree. For a new branch, move this session into a new worktree with the `EnterWorktree` tool, passing the branch name as `name`. A hook creates it with [git-wt](https://github.com/k1LoW/git-wt). For a worktree you will not work in yourself, run `git wt <branch>`.
-- In the Herdr app (`HC_TERMINAL_ID` is set), when I ask you to change a repository and you are in its main checkout, do not edit there, however small the change. Call `EnterWorktree` first, then do the work yourself. Investigate and answer questions without moving.
-- When the work is done, remove the worktree and local branch it used. This includes the current worktree unless it is the main checkout. The work is done once its commits are merged or pushed, or once I drop it. Leave a worktree that `EnterWorktree` made with `ExitWorktree`, `action: "remove"` and `discard_changes: true`. Claude Code cannot check a worktree a hook made, so it asks for `discard_changes`; the hook runs `git wt -d`, which keeps a worktree holding work. Run `git wt -d <branch>` for any other worktree. Then delete any branch that remains. Make cleanup the last step. Never delete uncommitted or unpushed work. Report it and leave it in place.
+- Reuse the current worktree. For a new branch, use [git-wt](https://github.com/k1LoW/git-wt): `git wt <branch>`.
+- In the Herdr app (`HC_TERMINAL_ID` is set), when I ask you to change a repository and you are in its main checkout, call `EnterWorktree` with the branch name as `name` before editing.
+- When the work is done, remove the worktree and local branch it used. This includes the current worktree unless it is the main checkout. The work is done once its commits are merged or pushed, or once I drop it. Run `git wt -d <branch>`, or for a worktree this session entered, `ExitWorktree` with `action: "remove"` and `discard_changes: true`; its hook runs `git wt -d`. Then delete any branch that remains. Make cleanup the last step. Never delete uncommitted or unpushed work. Report it and leave it in place.
 
 ## Pull requests
 
