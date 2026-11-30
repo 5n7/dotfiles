@@ -12,9 +12,9 @@ let
         name = "k1low/tap/mo";
         trusted = true;
       }
-      "mas"
     ];
     personal = [
+      "mas"
       {
         name = "anomalyco/tap/opencode-v2";
         trusted = true;

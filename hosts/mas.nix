@@ -1,16 +1,13 @@
-# Homebrew mas apps grouped by host: common apps plus the active profile's own group.
+# Homebrew mas apps for the personal profile only; the work profile cannot use mas.
 { host }:
 let
   masApps = {
-    common = {
-      "RunCat Neo" = 6757801838;
-    };
     personal = {
       "Amazon Kindle" = 302584613;
+      "RunCat Neo" = 6757801838;
       Xcode = 497799835;
     };
-    work = {
-    };
+    work = { };
   };
 in
-masApps.common // masApps.${host.profile}
+masApps.${host.profile}
