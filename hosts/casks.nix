@@ -19,7 +19,6 @@ let
       "scroll-reverser"
       "slack"
       "spotify"
-      "tailscale-app"
       "vicinae"
     ];
     personal = [
@@ -36,6 +35,7 @@ let
       "ngrok"
       "notion"
       "raspberry-pi-imager"
+      "tailscale-app"
       "vlc"
       "voiceink"
     ];
