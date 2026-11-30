@@ -3,6 +3,10 @@
 let
   casks = {
     common = [
+      {
+        name = "amalucelli/tap/dffy";
+        trusted = true;
+      }
       "claude"
       "dockdoor"
       "gcloud-cli"

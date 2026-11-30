@@ -10,6 +10,7 @@
     };
 
     taps = [
+      "amalucelli/tap"
       "anomalyco/tap"
       "datadog-labs/pack"
       "k1low/tap"
