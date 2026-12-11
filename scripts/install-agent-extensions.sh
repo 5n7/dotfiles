@@ -63,6 +63,7 @@ add_skill() { # <repo> <skill-path>
 add_plugin anthropics/claude-plugins-official claude-security
 add_plugin anthropics/claude-plugins-official plugin-dev
 add_plugin cursor/plugins pstack
+add_plugin TanStack/ai tanstack-ai
 
 add_skill_repo cloudflare/skills
 
