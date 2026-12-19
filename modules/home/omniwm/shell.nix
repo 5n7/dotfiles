@@ -7,7 +7,7 @@ settings: {
     center = [ ];
     trailing = [ ];
 
-    # Default's own [workspaceBar] wins over settings.toml, so restate the bar here.
+    # Default's own workspaceBar wins over settings.luau, so restate the bar here.
     workspaceBar = {
       inherit (settings.workspaceBar)
         backgroundOpacity

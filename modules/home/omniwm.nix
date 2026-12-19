@@ -6,14 +6,45 @@
   ...
 }:
 let
-  toml = pkgs.formats.toml { };
   settings = import ./omniwm/settings.nix;
   settingsDirectory = "${config.xdg.configHome}/omniwm";
-  settingsFile = toml.generate "omniwm-settings.toml" settings;
-  settingsPath = "${settingsDirectory}/settings.toml";
-  settingsSchema = settings.schemaVersion;
-  shellFile = toml.generate "omniwm-shell.toml" (import ./omniwm/shell.nix settings);
-  shellPath = "${settingsDirectory}/shell/shell.toml";
+
+  # Renders a value the way OmniWM writes settings.luau, so a file it saves back
+  # unchanged still compares equal.
+  toLuau =
+    indent: value:
+    let
+      inner = indent + "    ";
+      block =
+        lines:
+        if lines == [ ] then
+          "{}"
+        else
+          "{\n${lib.concatMapStrings (line: "${inner}${line},\n") lines}${indent}}";
+      key =
+        name: if builtins.match "[A-Za-z_][A-Za-z0-9_]*" name != null then name else "[${toLuau "" name}]";
+    in
+    if builtins.isAttrs value then
+      block (lib.mapAttrsToList (name: v: "${key name} = ${toLuau inner v}") value)
+    else if builtins.isList value then
+      block (map (toLuau inner) value)
+    else if builtins.isString value then
+      "\"${lib.escape [ "\\" "\"" ] value}\""
+    else if builtins.isFloat value then
+      lib.removeSuffix ".0" (builtins.toJSON value)
+    else
+      builtins.toJSON value;
+
+  settingsFile = pkgs.writeText "omniwm-settings.luau" ''
+    --!strict
+    local settings: OmniWMSettings = ${toLuau "" settings}
+    return settings
+  '';
+  settingsPath = "${settingsDirectory}/settings.luau";
+  shellFile = pkgs.writeText "omniwm-shell.luau" ''
+    return ${toLuau "" (import ./omniwm/shell.nix settings)}
+  '';
+  shellPath = "${settingsDirectory}/shell/shell.luau";
 in
 {
   launchd.agents.omniwm = {
@@ -41,19 +72,7 @@ in
           fi
         }
 
-        settings=${lib.escapeShellArg settingsPath}
-
-        live_schema=""
-        if [ -f "$settings" ]; then
-          live_schema=$(/usr/bin/sed -nE 's/^[[:space:]]*schemaVersion[[:space:]]*=[[:space:]]*([0-9]+)[[:space:]]*$/\1/p' "$settings" | /usr/bin/head -n 1)
-        fi
-
-        if [ -n "$live_schema" ] && [ "$live_schema" -gt ${toString settingsSchema} ]; then
-          echo "warning: refusing to replace OmniWM schema $live_schema with managed schema ${toString settingsSchema}" >&2
-        else
-          install_omniwm_file ${settingsFile} "$settings"
-        fi
-
+        install_omniwm_file ${settingsFile} ${lib.escapeShellArg settingsPath}
         install_omniwm_file ${shellFile} ${lib.escapeShellArg shellPath}
       '';
 }

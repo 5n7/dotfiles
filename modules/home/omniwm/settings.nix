@@ -2,6 +2,7 @@
 let
   hotkey = id: binding: { inherit id binding; };
   unassigned = id: hotkey id "Unassigned";
+  default = id: hotkey id "Default";
   floatingRule = id: bundleId: {
     inherit bundleId id;
     layout = "float";
@@ -16,6 +17,14 @@ let
     "right"
     "up"
     "down"
+  ];
+  paletteModes = [
+    "windows"
+    "menu"
+    "clipboard"
+    "commands"
+    "applications"
+    "files"
   ];
   unassignedIndexed =
     prefix: start: count:
@@ -119,12 +128,15 @@ let
   ) (indices 9);
 in
 {
-  schemaVersion = 5;
-
-  appearance = {
-    mode = "automatic";
-    tabRailAppIcons = false;
+  appTheming = {
+    custom = [ ];
+    ghostty.enabled = false;
+    kitty.enabled = false;
+    neovim.enabled = false;
+    terminalColors = "palette";
   };
+
+  appearance.tabRailAppIcons = false;
 
   borders = {
     enabled = true;
@@ -145,6 +157,18 @@ in
     maxTotalBytes = 67108864;
   };
 
+  commandPalette = {
+    disabledModes = [ ];
+    openExpanded = false;
+    searchedModes = [
+      "windows"
+      "applications"
+      "commands"
+      "files"
+    ];
+    unifiedSearch = false;
+  };
+
   dwindle = {
     defaultSplitRatio = 1.0;
     moveToRootStable = true;
@@ -155,7 +179,9 @@ in
   };
 
   focus = {
+    clickFocusWithoutScrolling = false;
     crossesMonitorAtEdge = true;
+    edgeNavigationEnabled = true;
     edgeNavigationInterval = 1.5;
     followsMouse = false;
     followsMouseOnlyFullyVisible = false;
@@ -163,6 +189,7 @@ in
     lockModifier = "off";
     moveCrossesMonitorAtEdge = true;
     moveMouseToFocusedWindow = true;
+    parkingEdgeMasksEnabled = true;
     raiseOnMouseFocus = false;
   };
 
@@ -184,24 +211,24 @@ in
     hotkeysEnabled = true;
     hyperKeyModifiers = "Control+Option+Shift+Command";
     ipcEnabled = true;
+    pausePalettePasteDuringSecureInput = true;
     preventSleepEnabled = false;
+    restoreReopenedAppWindows = false;
+    showSecureInputExplanation = true;
+    slideWorkspaceSwitches = false;
     systemHyperTrigger = "None";
     updateChecksEnabled = false;
     workspaceAutoBackAndForth = false;
+    workspaceSwitchWrapAround = true;
   };
 
   gestures = {
-    adoptNativeMoveAcrossDisplays = false;
-    adoptNativeResize = false;
     dwindleGroupDragAcrossDisplays = "group";
     fingerCount = 3;
     invertDirection = true;
-    mouseMoveModifierKey = "option";
-    mouseResizeModifierKey = "option";
     mouseWheelSensitivity = 1.0;
     overviewGestureEnabled = false;
     overviewGestureFingerCount = 4;
-    resizePreviewStyle = "live";
     scrollEnabled = true;
     scrollModifierKey = "optionShift";
     scrollSensitivity = 5.0;
@@ -209,12 +236,14 @@ in
     windowGestureSensitivity = 1.0;
     windowMoveEnabled = false;
     windowMoveFingerCount = 4;
+    windowMoveSensitivity = 2.0;
     windowResizeEnabled = false;
     windowResizeFingerCount = 3;
     workspaceSwipeAxis = "vertical";
     workspaceSwipeEdgeBehavior = "cycle";
     workspaceSwipeEnabled = false;
     workspaceSwipeFingerCount = 3;
+    workspaceSwipeSensitivity = 1.0;
   };
 
   hiddenBar = {
@@ -236,8 +265,15 @@ in
     terminal = "terminal";
   };
 
+  monitorBarOverrides = [ ];
+  monitorDwindleOverrides = [ ];
+  monitorGapOverrides = [ ];
+  monitorNiriOverrides = [ ];
+  monitorOrientationOverrides = [ ];
+
   mouseWarp = {
     constrainToArrangement = false;
+    crossingAlignment = "proportional";
     enabled = true;
     margin = 1;
   };
@@ -253,10 +289,18 @@ in
     ];
     defaultContainerPrimarySpan = 0.5;
     edgeGaps = true;
+    edgePeekPercent = 0.0;
+    fitToVisibleContainerCount = false;
     infiniteLoop = true;
+    keepExistingWindowWidth = false;
+    keepSizeOnUnstack = false;
+    keepSizesOnDisplayMove = false;
+    keepSizesOnSettingsChange = false;
+    keepStripEndsOnScreen = false;
     moveWindowStacksIntoColumn = true;
     overscrollVisibleStripPercent = 5;
     resizeStepPercent = 5;
+    shrinkToFit = false;
     singleWindowFit = "fill";
     visibleContainerCount = 2;
   };
@@ -344,8 +388,10 @@ in
   };
 
   statusBar = {
+    enabled = true;
     showAppNames = false;
     showIcon = true;
+    showLayout = false;
     showWorkspaceName = false;
     useWorkspaceId = false;
   };
@@ -373,9 +419,11 @@ in
     autoHideRevealDelayMilliseconds = 0.0;
     backgroundOpacity = 0.1;
     deduplicateAppIcons = false;
+    edgeReveal = true;
     enabled = true;
     excludedBundleIDs = [ ];
     fullWidth = false;
+    fullWidthIgnoresDock = false;
     fullWidthNotchMode = "rightOfNotch";
     height = 22.0;
     hideEmptyWorkspaces = false;
@@ -500,12 +548,18 @@ in
       (unassigned "moveToRoot")
       (unassigned "toggleSplit")
       (unassigned "swapSplit")
+    ]
+    ++ unassignedIndexed "setVisibleContainers" 0 6
+    ++ [
       (unassigned "resizeGrow.horizontal")
       (unassigned "resizeGrow.vertical")
       (unassigned "resizeShrink.horizontal")
       (unassigned "resizeShrink.vertical")
       (hotkey "resizeFocusedWindow.grow" "Option+Equal")
       (hotkey "resizeFocusedWindow.shrink" "Option+Minus")
+    ]
+    ++ map (direction: unassigned "resizeInDirection.${direction}") directions
+    ++ [
       (unassigned "preselect.left")
       (unassigned "preselect.right")
       (unassigned "preselect.up")
@@ -523,16 +577,32 @@ in
       (unassigned "exitKeyboardMode")
       (unassigned "openShellApp.example")
       (unassigned "newShellAppWindow.example")
+      (hotkey "undo" "Option+Command+Z")
+      (hotkey "redo" "Option+Shift+Command+Z")
+    ]
+    ++ map (mode: default "palette.mode.${mode}") paletteModes
+    ++ map (rank: default "palette.topHit.${toString rank}") (oneBased 3)
+    ++ map default [
+      "palette.nextGroup"
+      "palette.previousGroup"
+      "palette.nextResult"
+      "palette.previousResult"
+      "palette.togglePreview"
+      "palette.quickLook"
+      "palette.reveal"
+      "palette.alternate"
+      "palette.setMark"
+      "palette.removeMark"
+      "overview.nextDisplay"
+      "overview.previousDisplay"
+      "overview.nextSelection"
+      "overview.previousSelection"
+      "overview.closeSelection"
+    ]
+    ++ [
       (hotkey "openCommandPalette" "Control+Option+Space")
     ]
-    ++ map (mode: unassigned "openCommandPalette.${mode}") [
-      "windows"
-      "menu"
-      "clipboard"
-      "commands"
-      "applications"
-      "files"
-    ]
+    ++ map (mode: unassigned "openCommandPalette.${mode}") paletteModes
     ++ [
       (hotkey "raiseAllFloatingWindows" "Option+Shift+R")
       (unassigned "toggleFloatingFocus")
@@ -540,6 +610,7 @@ in
       (hotkey "toggleFocusedWindowFloating" "Option+Shift+F")
       (unassigned "closeFocusedWindow") # Option+Q opens Vicinae's snippets instead.
       (hotkey "openMenuAnywhere" "Control+Option+M")
+      (unassigned "openSettings")
       (unassigned "setWindowMark")
       (unassigned "removeWindowMark")
       (unassigned "toggleWorkspaceBarVisibility")
@@ -548,18 +619,6 @@ in
       (hotkey "toggleWorkspaceLayout" "Option+Comma")
       (hotkey "toggleOverview" "Control+Option+O")
       (unassigned "toggleSystemStats")
-    ]
-    ++ map (widget: unassigned "toggleShellWidget.${widget}") [
-      "battery-details"
-      "clock"
-      "control-center"
-      "hidden-bar"
-      "media"
-      "notifications"
-      "system-stats"
-      "volume"
-      "wifi"
-      "workspaces"
     ];
 
   inherit workspaces;
