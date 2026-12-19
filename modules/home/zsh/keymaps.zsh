@@ -7,6 +7,34 @@ bindkey -M viins "^?" backward-delete-char
 bindkey -M viins "^[[3~" delete-char
 bindkey -M vicmd "^[[3~" delete-char
 
+# Unbound, a key that sends an escape sequence runs its ESC as vi-cmd-mode
+# and replays the rest as vi commands, so Home then `X` deletes a character.
+# Keys with no action get `beep`, silent under no_beep; binding
+# `undefined-key` would unbind them.
+typeset -A _esc_keys=(
+    '^[[H' beginning-of-line
+    '^[OH' beginning-of-line
+    '^[[1~' beginning-of-line
+    '^[[F' end-of-line
+    '^[OF' end-of-line
+    '^[[4~' end-of-line
+    '^[[1;3D' backward-word
+    '^[[1;5D' backward-word
+    '^[[1;3C' forward-word
+    '^[[1;5C' forward-word
+    '^[[5~' beep
+    '^[[6~' beep
+    '^[[Z' beep
+)
+for key widget in "${(@kv)_esc_keys}"; do
+    bindkey -M viins "$key" "$widget"
+    bindkey -M vicmd "$key" "$widget"
+done
+unset _esc_keys key widget
+
+# ghostty sends ^A for Cmd+Left.
+bindkey -M viins "^A" beginning-of-line
+
 autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey -M viins "^e" edit-command-line
