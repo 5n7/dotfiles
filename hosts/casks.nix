@@ -8,7 +8,6 @@ let
         trusted = true;
       }
       "claude"
-      "claude-duet"
       "dockdoor"
       "gcloud-cli"
       "ghostty"
@@ -28,6 +27,7 @@ let
       "adobe-creative-cloud"
       "block-buzz"
       "brave-browser"
+      "claude-duet"
       "cursor-cli"
       "elecom-mouse-util"
       "grok-bot"
