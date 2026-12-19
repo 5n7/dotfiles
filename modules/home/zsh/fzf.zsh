@@ -18,6 +18,7 @@ fzf::cd() {
 }
 zle -N fzf::cd
 bindkey -M viins "^T" fzf::cd
+bindkey -M vicmd "^T" fzf::cd
 
 fzf::cd-ghq() {
     local dir=$(ghq list -p | fzf --preview "$_fzf_dir_preview")
@@ -72,7 +73,11 @@ zle -N fzf::git-switch-branch
 bindkey -M viins "^B" fzf::git-switch-branch
 
 fzf::history() {
-    BUFFER=$(history -n -r 1 | fzf --no-sort +m --query "$LBUFFER")
+    local cmd
+    # $history keeps the newlines of multi-line commands that `history`
+    # prints as a literal \n.
+    cmd=$(print -rN -- "${(@v)history}" | fzf --read0 --print0 --no-sort +m --query "$LBUFFER") || return
+    BUFFER=${cmd%$'\0'}
     CURSOR=$#BUFFER
 }
 zle -N fzf::history
@@ -80,6 +85,7 @@ bindkey -M viins "^H" fzf::history
 # ^R too, replacing fzf-history-widget from the sourced integration: one widget
 # behind both keys instead of two pickers that behave differently.
 bindkey -M viins "^R" fzf::history
+bindkey -M vicmd "^R" fzf::history
 
 fzf::kill() {
     local pid=$(ps -fu "$UID" | sed 1d | fzf -m | awk '{print $2}')
@@ -91,7 +97,9 @@ bindkey -M viins "^K" fzf::kill
 fzf::open() {
     local file=$(fd --hidden --type file | fzf --preview "bat --color always --style header {}")
     [[ -n "$file" ]] || return
-    $EDITOR $file
+    # Run from the command line: a widget's stdin is /dev/null, not the tty.
+    printf -v BUFFER '%s -- %q' "$EDITOR" "$file"
+    zle accept-line
 }
 zle -N fzf::open
 bindkey -M viins "^O" fzf::open
