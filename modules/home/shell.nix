@@ -41,13 +41,16 @@
         "0-zsh-defer" = {
           github = "romkatv/zsh-defer";
         };
+        # `1-` so fzf-tab loads before the plugins that wrap widgets, as its
+        # README requires. Loaded after fast-syntax-highlighting, its Tab
+        # widget goes unwrapped and a completion stays unhighlighted.
+        "1-fzf-tab" = {
+          apply = [ "defer" ];
+          github = "Aloxaf/fzf-tab";
+        };
         fast-syntax-highlighting = {
           apply = [ "defer" ];
           github = "zdharma-continuum/fast-syntax-highlighting";
-        };
-        fzf-tab = {
-          apply = [ "defer" ];
-          github = "Aloxaf/fzf-tab";
         };
         zsh-abbr = {
           apply = [ "defer" ];
