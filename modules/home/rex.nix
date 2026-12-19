@@ -14,8 +14,12 @@
   xdg.dataFile."rex-luals".source = "${inputs.rex-luals}/library";
   xdg.configFile."rex/.luarc.json".source = ../../.luarc.json;
 
-  # Unfocused panes fade to 0.7 by default.
   targets.darwin.defaults."com.superlogical.rex" = {
+    # The font herdr app uses.
+    "Workspace.terminalFontName" = "0xProto Nerd Font";
+    "Workspace.terminalFontPointSize" = 12.0;
+
+    # Unfocused panes fade to 0.7 by default.
     "Workspace.inactivePaneContentOpacity" = 0.8;
     "Workspace.inactivePaneSurfaceOpacity" = 0.8;
   };
