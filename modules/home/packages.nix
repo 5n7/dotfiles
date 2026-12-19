@@ -9,6 +9,12 @@
 let
   docker-client = pkgs.docker_29.override { clientOnly = true; };
 
+  # Mole also ships `mo`, which would shadow k1low's `mo` from Homebrew, so expose `mole` only.
+  mole = pkgs.runCommand "mole-${inputs.mole.packages.${pkgs.stdenv.hostPlatform.system}.mole.version}" { } ''
+    mkdir -p $out/bin
+    ln -s ${inputs.mole.packages.${pkgs.stdenv.hostPlatform.system}.mole}/bin/mole $out/bin/mole
+  '';
+
   packages = with pkgs; {
     common = [
       bat
@@ -49,6 +55,7 @@ let
       yq
     ];
     personal = [
+      mole
       # unstable's wrangler 4.93.0 fails to build (flaky EBADF during its DTS build),
       # so keep it on stable until nixpkgs-unstable ships a buildable revision.
       wrangler

@@ -137,6 +137,27 @@
         "type": "github"
       }
     },
+    "mole": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797077848,
+        "narHash": "sha256-aTONxbKVSYCUk75lhWvmLhEXvCnCEtbw6ExGZRb5aY4=",
+        "owner": "tw93",
+        "repo": "Mole",
+        "rev": "93c4541fecc7d2e0f1e4c590498de37b84ad42aa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tw93",
+        "ref": "V1.77.0",
+        "repo": "Mole",
+        "type": "github"
+      }
+    },
     "nix-claude-code": {
       "inputs": {
         "nixpkgs": [
@@ -234,6 +255,7 @@
         "herdr-navigator": "herdr-navigator",
         "herdr-pluck": "herdr-pluck",
         "home-manager": "home-manager",
+        "mole": "mole",
         "nix-claude-code": "nix-claude-code",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
