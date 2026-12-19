@@ -454,6 +454,7 @@ in
     (floatingRule "A67FC070-F690-4FE9-9944-DA5C65B0DE72" "com.apple.ActivityMonitor")
     (floatingRule "4CE20B69-EC66-4442-88DD-F57BD610C4A0" "com.apple.systempreferences")
 
+    (workspaceRule "3A5E754D-D9D0-4622-AF5C-2342897E0BD1" "com.anthropic.aibo.macOS" "1")
     (workspaceRule "4D31DD3A-C38C-4044-ACCB-762E980BB63C" "com.anthropic.claudefordesktop" "1")
     (workspaceRule "6A31F08A-4051-4354-B439-42F4C71894A3" "com.openai.codex" "1")
     (workspaceRule "486CEFA6-69AA-4A3C-AF27-BCD38F4F138B" "com.google.Chrome" "2")

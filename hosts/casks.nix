@@ -8,6 +8,7 @@ let
         trusted = true;
       }
       "claude"
+      "claude-duet"
       "dockdoor"
       "gcloud-cli"
       "ghostty"
