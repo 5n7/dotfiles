@@ -182,5 +182,5 @@ rex.bind("ctrl+f>x", "client.close")
 
 rex.bind("ctrl+f>space", "client.palette.toggle")
 rex.bind("ctrl+f>g", "pane.go_to")
-rex.bind("ctrl+f>o", "pane.view_activity")
+rex.bind("ctrl+f>o", "client.sidebar.activity.toggle")
 rex.bind("ctrl+f>b", "client.sidebar.toggle")
