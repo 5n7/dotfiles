@@ -27,6 +27,7 @@ in
     ./omniwm.nix
     ./opencode.nix
     ./packages.nix
+    ./rex.nix
     ./shell.nix
     ./terminal.nix
     ./vicinae.nix

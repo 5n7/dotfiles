@@ -35,6 +35,7 @@ let
       "ngrok"
       "notion"
       "raspberry-pi-imager"
+      "rex-app"
       "tailscale-app"
       "vlc"
       "voiceink"

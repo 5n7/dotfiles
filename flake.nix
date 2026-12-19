@@ -48,6 +48,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    rex-luals = {
+      url = "github:donofriov/rex-luals";
+      flake = false;
+    };
+
     # herdr pins an old rust-overlay that still uses the deprecated stdenv.isLinux/isDarwin.
     rust-overlay = {
       url = "github:oxalica/rust-overlay";

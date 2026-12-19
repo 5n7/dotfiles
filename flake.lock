@@ -210,6 +210,22 @@
         "type": "github"
       }
     },
+    "rex-luals": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796379583,
+        "narHash": "sha256-WumgRl9QFGXksFjWfOmvZL/Y34jTsW9eUn/0N6OY8TY=",
+        "owner": "donofriov",
+        "repo": "rex-luals",
+        "rev": "894647a7b0910baf7b28a7ed607b72776947dd0b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "donofriov",
+        "repo": "rex-luals",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "codex-cli-nix": "codex-cli-nix",
@@ -222,6 +238,7 @@
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "rex-luals": "rex-luals",
         "rust-overlay": "rust-overlay",
         "treefmt-nix": "treefmt-nix"
       }
