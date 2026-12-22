@@ -51,6 +51,11 @@
         };
         wt = {
           copyignored = true;
+          # Claude Code's durable cron jobs; a copy fires again in every worktree.
+          nocopy = [
+            ".claude/scheduled_tasks.json"
+            ".claude/scheduled_tasks.lock"
+          ];
           hook = [
             "aqua policy allow"
             "mise trust"
