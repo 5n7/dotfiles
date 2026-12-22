@@ -22,5 +22,8 @@
     # Unfocused panes fade to 0.7 by default.
     "Workspace.inactivePaneContentOpacity" = 0.8;
     "Workspace.inactivePaneSurfaceOpacity" = 0.8;
+
+    # Option sends Alt, so chords like Claude Code's alt+p reach the program.
+    "Workspace.terminalOptionKeyBehavior" = "actsAsAlt";
   };
 }
