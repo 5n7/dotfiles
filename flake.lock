@@ -86,16 +86,16 @@
     "herdr-navigator": {
       "flake": false,
       "locked": {
-        "lastModified": 1785648024,
-        "narHash": "sha256-TOAURrMM2UnFaVBFC+ElRaFqYZVx3GtpAx3PuRlc5Nc=",
+        "lastModified": 1786469879,
+        "narHash": "sha256-+xtBu4m2YenFH+W3Sv7atDvcsgChS5mKXgVgKomM768=",
         "owner": "thanhdat77",
         "repo": "herdr-navigator",
-        "rev": "745019ebdc38f9752629c93d2ca56d1ce638cf98",
+        "rev": "e12a97c5d9ddcd76ba18c985909ffeb4827afa6a",
         "type": "github"
       },
       "original": {
         "owner": "thanhdat77",
-        "ref": "v0.3.5",
+        "ref": "v0.3.6",
         "repo": "herdr-navigator",
         "type": "github"
       }
@@ -103,16 +103,16 @@
     "herdr-pluck": {
       "flake": false,
       "locked": {
-        "lastModified": 1786121512,
-        "narHash": "sha256-QFHjKbNPuK4pNd9T1S6IlHyFfXBRik93js+1mlXZDT4=",
+        "lastModified": 1791993643,
+        "narHash": "sha256-CYo4Ouk6OODdosUljRtLvIdPx22jhrDY+9MwFBe3O6I=",
         "owner": "rmarganti",
         "repo": "herdr-pluck",
-        "rev": "d1eacb80956c3a23ab6f7428a9e83961fb86ba28",
+        "rev": "1da0a5955c95f972209cd56c095e846f38418300",
         "type": "github"
       },
       "original": {
         "owner": "rmarganti",
-        "ref": "v0.3.1",
+        "ref": "v0.3.2",
         "repo": "herdr-pluck",
         "type": "github"
       }
@@ -145,16 +145,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797077848,
-        "narHash": "sha256-aTONxbKVSYCUk75lhWvmLhEXvCnCEtbw6ExGZRb5aY4=",
+        "lastModified": 1798005879,
+        "narHash": "sha256-xS189kn250isOcFWQAzXZs/9pt/aygmhV/11dAu1nzg=",
         "owner": "tw93",
         "repo": "Mole",
-        "rev": "93c4541fecc7d2e0f1e4c590498de37b84ad42aa",
+        "rev": "4dd5c5a7cd04e9e3d9f1d7a4c912fc546a0b938b",
         "type": "github"
       },
       "original": {
         "owner": "tw93",
-        "ref": "V1.77.0",
+        "ref": "V1.78.0",
         "repo": "Mole",
         "type": "github"
       }

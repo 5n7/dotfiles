@@ -29,10 +29,10 @@ in
 
   herdr-navigator = plugin "herdr-navigator" (mkReleasePlugin {
     pname = "herdr-navigator";
-    version = "0.3.5";
+    version = "0.3.6";
     src = inputs.herdr-navigator;
-    url = "https://github.com/thanhdat77/herdr-navigator/releases/download/v0.3.5/herdr-navigator-macos-aarch64.tar.gz";
-    hash = "sha256-0LQE2/tp9M9RhVIadLnkOchIs6tnxueskwLog7fwzBM=";
+    url = "https://github.com/thanhdat77/herdr-navigator/releases/download/v0.3.6/herdr-navigator-macos-aarch64.tar.gz";
+    hash = "sha256-kcqJEj/YiupIk9u3JiNl3Rs0v0xgbhgDaB+kesppiGU=";
     tarMember = "herdr-navigator/herdr-navigator";
     binaryPath = "target/release/herdr-navigator";
   }) true;
@@ -42,10 +42,10 @@ in
   # here instead.
   "rmarganti.herdr-pluck" = plugin "rmarganti.herdr-pluck" (mkReleasePlugin {
     pname = "herdr-pluck";
-    version = "0.3.1";
+    version = "0.3.2";
     src = inputs.herdr-pluck;
-    url = "https://github.com/rmarganti/herdr-pluck/releases/download/v0.3.1/herdr-pluck-v0.3.1-aarch64-apple-darwin.tar.gz";
-    hash = "sha256-TNg86ZPjYF+ddarrK3oV9QPoDvTI+AQW55vqdyzmnH4=";
+    url = "https://github.com/rmarganti/herdr-pluck/releases/download/v0.3.2/herdr-pluck-v0.3.2-aarch64-apple-darwin.tar.gz";
+    hash = "sha256-PB8AuTCdszHv1V+sn2balB0LB/iCUicmqi0rC/J8Z/o=";
     tarMember = "herdr-pluck";
     binaryPath = "bin/herdr-pluck";
   }) true;

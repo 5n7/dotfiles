@@ -24,12 +24,12 @@
     # Third-party plugin sources are pinned as non-flake inputs and built in
     # modules/home/herdr/plugins.nix.
     herdr-navigator = {
-      url = "github:thanhdat77/herdr-navigator/v0.3.5";
+      url = "github:thanhdat77/herdr-navigator/v0.3.6";
       flake = false;
     };
 
     herdr-pluck = {
-      url = "github:rmarganti/herdr-pluck/v0.3.1";
+      url = "github:rmarganti/herdr-pluck/v0.3.2";
       flake = false;
     };
 
@@ -60,7 +60,7 @@
     };
 
     mole = {
-      url = "github:tw93/Mole/V1.77.0";
+      url = "github:tw93/Mole/V1.78.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
