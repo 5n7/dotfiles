@@ -2,14 +2,14 @@
 # Code's runtime-managed settings.json calls in its statusLine command.
 { config, pkgs, ... }:
 let
-  version = "2.2.30";
+  version = "2.2.34";
   ccstatusline = pkgs.stdenvNoCC.mkDerivation {
     pname = "ccstatusline";
     inherit version;
 
     src = pkgs.fetchurl {
       url = "https://registry.npmjs.org/ccstatusline/-/ccstatusline-${version}.tgz";
-      hash = "sha256-NWR5zB/3Nbdmvrom7ploLN7xQ8YDsPTx/X5qVugn12k=";
+      hash = "sha256-QFLRn4cDd34K01TxejG6dGa4j8ub8smSllqn401f34E=";
     };
 
     nativeBuildInputs = [ pkgs.makeWrapper ];
