@@ -3,5 +3,5 @@
 # package poorly. Per-repo aqua.yaml files still apply on top.
 registries:
   - type: standard
-    ref: v4.469.0 # renovate: depName=aquaproj/aqua-registry
+    ref: v4.611.0 # renovate: depName=aquaproj/aqua-registry
 packages: []
