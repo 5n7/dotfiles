@@ -23,6 +23,11 @@
 
 - Use installed skills when they directly apply. For public web content, prefer APIs, CLIs, and web search/open tools.
 
+## Shell commands
+
+- Permission checks stop commands they cannot parse, even in bypass mode, and a waiting subagent looks like a running one. Keep commands simple and POSIX-compatible, put longer scripts in a file, and give `rm` literal paths without variables or wildcards. Tell subagents the same.
+- If a command still needs my approval, wait for it. Never reword a command to get past the check.
+
 ## Workflow
 
 - Infer clear intent and complete the requested work. Ask only when missing information could materially change the result.
